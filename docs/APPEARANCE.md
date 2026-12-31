@@ -214,6 +214,10 @@ the phone is set, or light while the sun is up at the weather location, which th
 Shortcut keys are flat tiles as well: the icon wears the key's own colour, a key that is on is filled with the accent, and a
 key with a long press fills up while you hold it.
 
+**Material** uses large round shapes in several tones side by side, one tone per subject: a CPU tile, gauge and chart share
+one, memory another, the graphics card a third. What is on, playing or waiting gets a light tone, and the part of a song
+that has played is a wave. The tones are the theme's own, so the accent colour only reaches the small marks.
+
 **Settings › Display › Font** sets the panel's typeface: **System** (the default), **Rounded**, **Serif** or **Mono**.
 Each is a list of fonts the phone already has, so nothing is downloaded; where a listed font is missing, the next one
 is used. The order is: a widget whose Appearance font is set uses that font; a widget set to **Custom font** uses the
