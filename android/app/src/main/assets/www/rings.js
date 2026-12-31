@@ -11,7 +11,8 @@ export function ringSvg(pct, elapsed) {
     const points = `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`;
     tick = `<line class="pace-outline" ${points}/><line class="pace" ${points}/>`;
   }
-  return `<svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${r}"/>` +
+  // --v is the reading from 0 to 1, for a theme that draws the ring as something else (the needle of Tape Deck)
+  return `<svg viewBox="0 0 100 100" style="--v:${(1 - off / c).toFixed(3)}"><circle class="bg" cx="50" cy="50" r="${r}"/>` +
     `<circle class="fg" cx="50" cy="50" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/>${tick}</svg>`;
 }
 
