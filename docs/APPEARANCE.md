@@ -214,6 +214,10 @@ the phone is set, or light while the sun is up at the weather location, which th
 Shortcut keys are flat tiles as well: the icon wears the key's own colour, a key that is on is filled with the accent, and a
 key with a long press fills up while you hold it.
 
+**Tape Deck** makes the panel a silver hi-fi: brushed metal behind the pages, dark units and chunky keys on it, and one
+orange for what is on, playing or waiting. Clocks, the timer and the stopwatch are green LCDs, and the **Gauge** becomes a
+needle meter whose last fifth is red. Rings with a pace marker (AI quotas) stay rings.
+
 **Settings › Display › Font** sets the panel's typeface: **System** (the default), **Rounded**, **Serif** or **Mono**.
 Each is a list of fonts the phone already has, so nothing is downloaded; where a listed font is missing, the next one
 is used. The order is: a widget whose Appearance font is set uses that font; a widget set to **Custom font** uses the
