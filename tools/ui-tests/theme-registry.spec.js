@@ -12,7 +12,7 @@ const THEMES = [
   ['no-such-theme', 'default', '', TEAL],
 ];
 // those after Tiles in the list (its accent is worked out, theme-tiles.spec.js)
-const AFTER_TILES = [['tape-deck', 'tape-deck', '', 'rgb(240, 96, 42)'], ['material', 'material', '', 'rgb(205, 237, 163)']];
+const AFTER_TILES = [['tape-deck', 'tape-deck', '', 'rgb(240, 96, 42)'], ['material', 'material', '', 'rgb(205, 237, 163)'], ['glass-scenes', 'glass-scenes', '', 'rgb(255, 224, 138)']];
 
 async function open(page, display) {
   await page.goto('/panel/style.css');
@@ -38,7 +38,7 @@ test('Settings offers every theme by name, and shows the one in use', async ({ p
   await page.goto('/settings/#general');
   const select = page.locator('[data-bind="display.theme"]');
   await expect(select.locator('option')).toHaveText(['Default', 'Follow system', 'AMOLED black', 'Midnight blue', 'Warm', 'Graphite',
-    'White', 'Instrument', 'Terminal', 'Neumorphism', 'Depth', 'Liquid Glass', 'Umber', 'Slate', 'Paper', 'Tiles', 'Tape Deck', 'Material']);
+    'White', 'Instrument', 'Terminal', 'Neumorphism', 'Depth', 'Liquid Glass', 'Umber', 'Slate', 'Paper', 'Tiles', 'Tape Deck', 'Material', 'Glass Scenes']);
   expect(await select.locator('option').evaluateAll((all) => all.map((o) => o.value))).toEqual(['default', 'system', ...THEMES.slice(1, -1).map((t) => t[0]), 'tiles', ...AFTER_TILES.map((t) => t[0])]);
   await expect(select).toHaveValue('default');
 });

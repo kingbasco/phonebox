@@ -222,6 +222,10 @@ needle meter whose last fifth is red. Rings with a pace marker (AI quotas) stay 
 one, memory another, the graphics card a third. What is on, playing or waiting gets a light tone, and the part of a song
 that has played is a wave. The tones are the theme's own, so the accent colour only reaches the small marks.
 
+**Glass Scenes** puts clear cards and round keys over a drawn landscape. There are five, and neighbouring pages never share
+one. Nothing is blurred and nothing animates. The scenes stay dark enough to keep white text at 4.5:1 or more, also without
+a card behind it. A wallpaper, the **Vivid** and **Immersive** album-art tint and **E-ink screen** take their place.
+
 **Settings › Display › Font** sets the panel's typeface: **System** (the default), **Rounded**, **Serif** or **Mono**.
 Each is a list of fonts the phone already has, so nothing is downloaded; where a listed font is missing, the next one
 is used. The order is: a widget whose Appearance font is set uses that font; a widget set to **Custom font** uses the
