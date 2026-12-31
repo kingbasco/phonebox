@@ -1061,6 +1061,7 @@ W.stat = {
   needs: ['state'],
   create(box, { o }) {
     const m = metricOf(o.metric, o) || METRICS.cpu;
+    box.dataset.metric = METRICS[o.metric] ? o.metric : 'cpu'; // for a theme with a colour per subject
     const floor = m.rate ? networkScaleFloor(o.netMinKBps) : 0;
     const ram = o.metric === 'ram';
     if (ram) box.classList.add('stat-ram');
@@ -1126,6 +1127,7 @@ W.gauge = {
   needs: ['state'],
   create(box, { o }) {
     const m = metricOf(o.metric, o) || METRICS.cpu;
+    box.dataset.metric = METRICS[o.metric] ? o.metric : 'cpu'; // for a theme with a colour per subject
     box.style.setProperty('--q', color(m.color));
     const dial = h('div', 'g-dial'), pct = h('div', 'g-val'), sub = h('div', 'g-sub'), lbl = h('div', 'g-label', metricLabel(m));
     box.append(dial, lbl, sub);
@@ -1183,6 +1185,7 @@ W.chart = {
       ? (typeof o.color === 'string' && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : '#38bdf8') : '';
     const seriesColor = (m) => ownColor || color(m.color);
     box.style.setProperty('--c', seriesColor(single || metrics[keys[0]]));
+    box.dataset.metric = keys[0];
     const head = hideTitle ? null : h('div', 's-head', h('span', 's-label', label), h('span', 's-name', ''));
     const main = h('div', 's-main');
     const canvas = h('canvas');

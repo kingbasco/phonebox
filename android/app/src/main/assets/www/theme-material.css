@@ -1,0 +1,244 @@
+/* Material theme (Settings › Display › Theme): large round shapes in several tones side by side, one tone per subject, after
+   the current design style of Android. Every surface is a flat, opaque colour with its own text colours, so nothing depends
+   on what is behind it. A light tone marks what is on, playing or waiting. The selectors sit on <html> because widgets read
+   the metric colours there (see theme-instrument.css). Written for Chromium 80: no :is(), no color-mix(), no inset. */
+html[data-theme="material"],
+html[data-theme="material"] body {
+  --bg: #11130d;
+  --card-rgb: 34, 37, 30;
+  --card-alpha: 1;
+  --card-hi: #34382d;
+  --line: rgba(255, 255, 255, .1);
+  --text: #e8eadf;
+  --muted: #b4b8a8;
+  --dim: #979b8c;
+  --cpu: #cdeda3;
+  --gpu: #a0d6d2;
+  --ram: #f5c48d;
+  --swap: #f2b0b0;
+  --disk: #c2c9ad;
+  --net: #cdeda3;
+  --up: #a0d6d2;
+  --ok: #a9dd8b;
+  --warn: #f5c48d;
+  --err: #ffb4a6;
+  --info: #a0d6d2;
+  --mt-r: 28px;
+  --mt-in: 16px;
+  --mt-lime: #cdeda3;
+  --mt-on-lime: #1a2c05;
+  --mt-peach: #f5c48d;
+  --mt-on-peach: #361c00;
+}
+html[data-theme="material"] body::before { display: none; }
+
+/* ---------- tones: a group of widgets sets its surface and the text that belongs on it ---------- */
+html[data-theme="material"] .w[data-metric="cpu"],
+html[data-theme="material"] .w-media,
+html[data-theme="material"] .w-github,
+html[data-theme="material"] .w-lyrics,
+html[data-theme="material"] .w-battery,
+html[data-theme="material"] .w-batteries,
+html[data-theme="material"] .w-chargecare {
+  --card-rgb: 49, 73, 24; --card-hi: #45622a; --line: rgba(255, 255, 255, .14);
+  --text: #edf7da; --muted: #c6d8ac; --dim: #aec192;
+}
+html[data-theme="material"] .w[data-metric^="gpu"],
+html[data-theme="material"] .w-calendar,
+html[data-theme="material"] .w-moon,
+html[data-theme="material"] .w-nextup,
+html[data-theme="material"] .w-volume,
+html[data-theme="material"] .w-weather,
+html[data-theme="material"] .w-forecast,
+html[data-theme="material"] .w-quotas .q-card:nth-child(even) {
+  --card-rgb: 27, 72, 69; --card-hi: #2d5f5b; --line: rgba(255, 255, 255, .14);
+  --text: #dff5f2; --muted: #afd6d2; --dim: #98c1bd;
+}
+html[data-theme="material"] .w[data-metric="ram"],
+html[data-theme="material"] .w[data-metric="swap"],
+html[data-theme="material"] .w-meters,
+html[data-theme="material"] .w-pomodoro,
+html[data-theme="material"] .w-sun,
+html[data-theme="material"] .w-quote,
+html[data-theme="material"] .w-counter,
+html[data-theme="material"] .w-quotaring {
+  --card-rgb: 84, 56, 17; --card-hi: #6b4a20; --line: rgba(255, 255, 255, .14);
+  --text: #ffefdc; --muted: #e6caa4; --dim: #d0b38b;
+}
+/* the light tones: dark text on them, and the few colours that would vanish are set again */
+html[data-theme="material"] .w-clock.bare,
+html[data-theme="material"] .w-clock.card,
+html[data-theme="material"] .w-wordclock.bare,
+html[data-theme="material"] .w-wordclock.card {
+  --card-rgb: 205, 237, 163; --card-hi: rgba(26, 44, 5, .1); --line: rgba(26, 44, 5, .2);
+  --text: #1a2c05; --muted: #3f5420; --dim: #47592b; --ok: #1f5c12; --warn: #6b4300; --err: #8c1d18;
+  color: #1a2c05;
+}
+html[data-theme="material"] .w-clock.bare,
+html[data-theme="material"] .w-wordclock.bare { background: var(--tile-card); border-radius: var(--mt-r); padding: 6px 16px; }
+html[data-theme="material"] .w-clock .date,
+html[data-theme="material"] .w-clock .status,
+html[data-theme="material"] .w-clock .status .smini,
+html[data-theme="material"] .w-clock .status .upd,
+html[data-theme="material"] .w-clock .status .sep,
+html[data-theme="material"] .w-clock .wx-desc,
+html[data-theme="material"] .w-clock .wx-range { color: var(--muted); }
+html[data-theme="material"] .w-clock .status .smini { color: #8c1d18; font-weight: 700; }
+html[data-theme="material"] .w-clock .wx-icon svg * { stroke: var(--text); }
+html[data-theme="material"] .w-clock .clock { font-weight: 800; letter-spacing: -.045em; }
+html[data-theme="material"] .w-clock .clock .mm { opacity: .72; }
+html[data-theme="material"] .w-clock .wx-temp { font-weight: 700; }
+html[data-theme="material"] .w-wordclock * { color: var(--text); }
+
+/* ---------- shapes ---------- */
+html[data-theme="material"] .w.card { border: 0; border-radius: 22px; border-radius: clamp(16px, 16cqmin, var(--mt-r)); }
+html[data-theme="material"] .q-card { border: 0; border-radius: var(--mt-r); background: rgba(var(--card-rgb), var(--card-alpha)); color: var(--text); }
+html[data-theme="material"] .w-shortcuts.card,
+html[data-theme="material"] .w-quotas.card,
+html[data-theme="material"] .w-processes.card { border-radius: 0; }
+html[data-theme="material"] .w-stat .t-val,
+html[data-theme="material"] .w-stat .t-sub { text-shadow: none; }
+
+/* ---------- type ---------- */
+html[data-theme="material"] .w-title,
+html[data-theme="material"] .s-label,
+html[data-theme="material"] .t-label,
+html[data-theme="material"] .g-label,
+html[data-theme="material"] .m-app,
+html[data-theme="material"] .wc-n,
+html[data-theme="material"] .dc-kind,
+html[data-theme="material"] .gh-sec,
+html[data-theme="material"] .ag-day { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--muted); }
+html[data-theme="material"] .w-title,
+html[data-theme="material"] .s-label,
+html[data-theme="material"] .t-label { font-size: 13px; }
+html[data-theme="material"] .t-val b,
+html[data-theme="material"] .s-main b,
+html[data-theme="material"] .g-val,
+html[data-theme="material"] .p-nums b,
+html[data-theme="material"] .wx-temp,
+html[data-theme="material"] .sw-t,
+html[data-theme="material"] .ct-n { font-weight: 800; letter-spacing: -.03em; }
+html[data-theme="material"] .m-title { font-weight: 800; letter-spacing: -.02em; }
+
+/* ---------- rings ---------- */
+html[data-theme="material"] .g-dial .bg,
+html[data-theme="material"] .q-dial .bg { stroke: rgba(255, 255, 255, .13); stroke-width: 11; }
+html[data-theme="material"] .g-dial .fg,
+html[data-theme="material"] .q-dial .fg { stroke-width: 11; filter: none; }
+html[data-theme="material"] .w-pomodoro { --q: #f5c48d; }
+html[data-theme="material"] .w-pomodoro .g-val { font-size: 24px; font-size: min(12.5cqh, 19cqw); }
+html[data-theme="material"] .w-pomodoro.brk { --q: #cdeda3; }
+html[data-theme="material"] .w-pomodoro.long { --q: #a0d6d2; }
+
+/* ---------- keys: tones in turn, every other one a pill; what is on is peach ---------- */
+html[data-theme="material"] .key:not(.k-cover):not(#_) { background: #3b4133; }
+html[data-theme="material"] .key { border: 0; border-radius: 26px; transition: border-radius .18s ease, transform .1s; }
+html[data-theme="material"] .key:nth-child(odd) { border-radius: 999px; }
+html[data-theme="material"] .key:nth-child(5n+2):not(.k-cover):not(#_) { background: #1b4845; }
+html[data-theme="material"] .key:nth-child(5n+3):not(.k-cover):not(#_) { background: #a0d6d2; }
+html[data-theme="material"] .key:nth-child(5n+4):not(.k-cover):not(#_) { background: #314918; }
+html[data-theme="material"] .key:nth-child(5n+5):not(.k-cover):not(#_) { background: #543811; }
+html[data-theme="material"] .key:nth-child(5n+1):not(.k-cover):not(#_) { background: #cdeda3; }
+html[data-theme="material"] .w-button .key:not(.k-cover):not(#_) { background: #314918; }
+html[data-theme="material"] .key:not(.toggle):not(.k-cover)::before { display: none; }
+html[data-theme="material"] .key:active { transform: scale(.96); filter: none; border-radius: 16px; }
+html[data-theme="material"] .key .k-label { font-weight: 700; }
+html[data-theme="material"] .key:not(.k-cover) .k-label,
+html[data-theme="material"] .key:not(.k-cover) .k-icon { color: #f3f5ea; }
+html[data-theme="material"] .deck-grid .key:nth-child(5n+3):not(.k-cover) .k-label,
+html[data-theme="material"] .deck-grid .key:nth-child(5n+3):not(.k-cover) .k-icon { color: #06302d; }
+html[data-theme="material"] .deck-grid .key:nth-child(5n+1):not(.k-cover) .k-label,
+html[data-theme="material"] .deck-grid .key:nth-child(5n+1):not(.k-cover) .k-icon { color: #1a2c05; }
+html[data-theme="material"] .key.toggle::before { top: 50%; right: 14px; margin-top: -5px; background: rgba(0, 0, 0, .3); }
+html[data-theme="material"] .key.toggle.on::before { background: #361c00; box-shadow: none; }
+html[data-theme="material"] .key.toggle.on { filter: none; border-radius: 16px; }
+html[data-theme="material"] .key.toggle.on:not(.k-cover):not(#_):not(#_) { background: #f5c48d; }
+html[data-theme="material"] .key.toggle.on:not(.k-cover):not(#_) .k-label,
+html[data-theme="material"] .key.toggle.on:not(.k-cover):not(#_) .k-icon { color: #361c00; }
+
+/* ---------- now playing: a wave for the part that has played ---------- */
+html[data-theme="material"] .w-media .m-controls { gap: 8px; }
+html[data-theme="material"] .w-media .m-controls > .ic { width: 52px; height: 48px; border-radius: 18px; background: var(--card-hi); }
+html[data-theme="material"] .w-media .m-controls > .ic.play { width: 74px; border-radius: 24px; background: var(--mt-lime); color: var(--mt-on-lime); }
+html[data-theme="material"] .w-media.playing .m-controls > .ic.play { border-radius: 18px; }
+@container (max-width: 330px) {
+  html[data-theme="material"] .w-media .m-controls { gap: 5px; }
+  html[data-theme="material"] .w-media .m-controls > .ic { width: 42px; height: 40px; border-radius: 14px; }
+  html[data-theme="material"] .w-media .m-controls > .ic.play { width: 54px; }
+}
+html[data-theme="material"] body:not(.thick-sliders) .w-media .fill { height: 18px; border-radius: 0; background: rgb(var(--card-rgb)); }
+html[data-theme="material"] body:not(.thick-sliders) .w-media .fill::before {
+  content: ""; position: absolute; top: 3px; right: 7px; bottom: 3px; left: 0; background: var(--mt-lime);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M-5.500 6Q0 -3 5.500 6T16.500 6T27.500 6' fill='none' stroke='%23000' stroke-width='3.600'/%3E%3C/svg%3E") 0 50% / 22px 12px repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12' viewBox='0 0 22 12'%3E%3Cpath d='M-5.500 6Q0 -3 5.500 6T16.500 6T27.500 6' fill='none' stroke='%23000' stroke-width='3.600'/%3E%3C/svg%3E") 0 50% / 22px 12px repeat-x;
+}
+html[data-theme="material"] body:not(.thick-sliders) .w-media .fill::after { right: -2px; top: 0; width: 5px; height: 18px; border-radius: 3px; background: var(--mt-lime); }
+html[data-theme="material"] body:not(.thick-sliders) .w-media .bar::before { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .2); }
+html[data-theme="material"] body:not(.thick-sliders) .w-media .volr::-webkit-slider-runnable-track { height: 14px; border-radius: 7px; background: linear-gradient(to right, var(--mt-lime) var(--p, 50%), rgba(255, 255, 255, .2) var(--p, 50%)); }
+html[data-theme="material"] body:not(.thick-sliders) .w-media .volr::-webkit-slider-thumb { width: 5px; height: 26px; margin-top: -6px; border-radius: 3px; background: var(--mt-lime); box-shadow: 0 0 0 3px rgb(49, 73, 24); }
+html[data-theme="material"] .art-wrap { border-radius: 24px; border-radius: clamp(14px, 12cqmin, 32px); }
+html[data-theme="material"] .pb { border-radius: 14px; background: var(--card-hi); }
+html[data-theme="material"] .pb.main { border-radius: 18px; background: #ffefdc; color: #361c00; }
+
+/* ---------- readings with a colour of their own, on the darker tones ---------- */
+html[data-theme="material"] .nu-when,
+html[data-theme="material"] .ag-when { color: var(--up); }
+html[data-theme="material"] .q-pace.over,
+html[data-theme="material"] .gh-list .ci.FAILURE,
+html[data-theme="material"] .gh-list .rv.CHANGES_REQUESTED { color: var(--err); }
+html[data-theme="material"] .ct-n { color: var(--text); }
+
+/* ---------- bars and rows ---------- */
+html[data-theme="material"] .track { height: 11px; border-radius: 6px; background: rgba(255, 255, 255, .16); }
+html[data-theme="material"] .track i { border-radius: 6px; }
+html[data-theme="material"] .w-chart .track,
+html[data-theme="material"] .p-bar { background: rgba(255, 255, 255, .14); }
+html[data-theme="material"] .p-bar { height: 6px; border-radius: 3px; }
+html[data-theme="material"] .p-bar i { background: var(--mt-lime); }
+html[data-theme="material"] .proc { border: 0; border-radius: 20px; }
+html[data-theme="material"] .p-ico { border-radius: 9px; }
+html[data-theme="material"] .seg { border-radius: 999px; background: #22251e; }
+html[data-theme="material"] .seg button { border-radius: 999px; }
+html[data-theme="material"] .seg button.on { background: var(--mt-lime); color: var(--mt-on-lime); }
+html[data-theme="material"] .sess { border-radius: 18px; background: var(--card-hi); }
+html[data-theme="material"] .sess .st { box-shadow: none; }
+html[data-theme="material"] .sess.waiting { background: var(--mt-peach); border-color: transparent; }
+html[data-theme="material"] .sess.waiting,
+html[data-theme="material"] .sess.waiting *:not(#_) { color: var(--mt-on-peach); }
+html[data-theme="material"] .sess.waiting .st:not(#_) { background: #8c1d18; box-shadow: none; }
+html[data-theme="material"] .cl-i { border-radius: 16px; background: var(--card-hi); border-color: transparent; }
+html[data-theme="material"] .cl-i.done .cl-box { background: var(--mt-lime); border-color: var(--mt-lime); color: var(--mt-on-lime); }
+html[data-theme="material"] .deck-button,
+html[data-theme="material"] .deck-hold,
+html[data-theme="material"] .deck-channel { border-radius: var(--mt-in); border-color: transparent; }
+
+/* ---------- world clocks: a pill for every city ---------- */
+html[data-theme="material"] .w-worldclock.card { background: none; padding: 0; }
+html[data-theme="material"] .wc-row { gap: 8px; }
+html[data-theme="material"] .w-worldclock .wc { border: 0; border-radius: var(--mt-r); background: #22251e; }
+html[data-theme="material"] .w-worldclock .wc:nth-child(4n+1) { background: #cdeda3; --text: #1a2c05; --muted: #3f5420; --dim: #47592b; color: #1a2c05; }
+html[data-theme="material"] .w-worldclock .wc:nth-child(4n+2) { background: #1b4845; --text: #dff5f2; --muted: #afd6d2; --dim: #afd6d2; color: #dff5f2; }
+html[data-theme="material"] .w-worldclock .wc:nth-child(4n+3) { background: #f5c48d; --text: #361c00; --muted: #5a3a12; --dim: #5a3a12; color: #361c00; }
+html[data-theme="material"] .wc-t { font-weight: 800; letter-spacing: -.045em; }
+
+/* ---------- today: a scalloped badge ---------- */
+html[data-theme="material"] .cal-d.today {
+  border-radius: 0; background: var(--mt-lime); color: var(--mt-on-lime);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='40'/%3E%3Cg id='a'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3Cg transform='rotate(30)'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='40'/%3E%3Cg id='a'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3Cg transform='rotate(30)'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3Cg transform='rotate(60)'%3E%3Ccircle cx='38' r='12'/%3E%3Ccircle cx='-38' r='12'/%3E%3Ccircle cy='38' r='12'/%3E%3Ccircle cy='-38' r='12'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / contain no-repeat;
+}
+
+/* ---------- analog clock ---------- */
+html[data-theme="material"] .analog .face { fill: #cdeda3; stroke: none; }
+html[data-theme="material"] .analog .tk { stroke: rgba(26, 44, 5, .3); }
+html[data-theme="material"] .analog .tk.b { stroke: rgba(26, 44, 5, .75); }
+html[data-theme="material"] .analog text { fill: #1a2c05; font-weight: 700; }
+html[data-theme="material"] .analog .hh { stroke: #1a2c05; stroke-width: 6; }
+html[data-theme="material"] .analog .mh { stroke: #3f5420; stroke-width: 4.4; }
+html[data-theme="material"] .analog .sh { stroke: #8c1d18; stroke-width: 1.4; }
+html[data-theme="material"] .analog .hub { fill: #8c1d18; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="material"] .key { transition: none; }
+}

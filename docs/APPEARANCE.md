@@ -218,6 +218,10 @@ key with a long press fills up while you hold it.
 orange for what is on, playing or waiting. Clocks, the timer and the stopwatch are green LCDs, and the **Gauge** becomes a
 needle meter whose last fifth is red. Rings with a pace marker (AI quotas) stay rings.
 
+**Material** uses large round shapes in several tones side by side, one tone per subject: a CPU tile, gauge and chart share
+one, memory another, the graphics card a third. What is on, playing or waiting gets a light tone, and the part of a song
+that has played is a wave. The tones are the theme's own, so the accent colour only reaches the small marks.
+
 **Settings › Display › Font** sets the panel's typeface: **System** (the default), **Rounded**, **Serif** or **Mono**.
 Each is a list of fonts the phone already has, so nothing is downloaded; where a listed font is missing, the next one
 is used. The order is: a widget whose Appearance font is set uses that font; a widget set to **Custom font** uses the
