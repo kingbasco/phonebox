@@ -1,0 +1,192 @@
+/* Glass Scenes theme (Settings › Display › Theme): clear cards and round keys over a drawn landscape, and the landscape
+   changes from page to page. Every scene is a few gradients and one small inline SVG on the page itself: it scrolls with
+   the page, nothing is blurred and nothing animates. The hills stay dark enough that white text keeps its contrast on them,
+   also where a widget has no card. The selectors sit on <html> because widgets read the metric colours there (see
+   theme-instrument.css). Written for Chromium 80: no :is(), no color-mix(), no inset, no backdrop-filter. */
+html[data-theme="glass-scenes"],
+html[data-theme="glass-scenes"] body {
+  --bg: #0b0f26;
+  --card-rgb: 8, 10, 26;
+  --card-alpha: .4;
+  --card-hi: rgba(255, 255, 255, .13);
+  --line: rgba(255, 255, 255, .2);
+  --text: #fff;
+  --muted: rgba(255, 255, 255, .8);
+  --dim: rgba(255, 255, 255, .72);
+  --cpu: #fff;
+  --gpu: #ffe08a;
+  --ram: #ffb3c6;
+  --swap: #d3c1ff;
+  --disk: #dfe5f2;
+  --net: #ffe08a;
+  --up: #a9e5ff;
+  --ok: #86f0ae;
+  --warn: #ffd166;
+  --err: #ffaea6;
+  --gs-r: 26px;
+}
+html[data-theme="glass-scenes"] body::before { display: none; }
+
+/* ---------- the scenes ---------- a page's own photo lies over its scene; a wallpaper, a vivid album tint and e-ink
+   take its place */
+html[data-theme="glass-scenes"] body:not(.has-wallpaper):not(.album-tint-on):not(.e-ink) .page {
+  background-color: #1a1742;
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 0, 0 0;
+  background-size: 100% 74%, 100% 100%, 100% 100%;
+  /* dusk */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 90Q160 10 330 70T640 80T900 10V300H0z' fill='%238a2c50'/%3E%3Cpath d='M0 170Q210 80 430 150T900 110V300H0z' fill='%235a2168'/%3E%3Cpath d='M0 240Q250 160 500 225T900 200V300H0z' fill='%23251648'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 46% 34%, #8f5324 0, #8f5324 9vh, transparent 9.3vh),
+    linear-gradient(180deg, #202a63, #4a2f7c 45%, #6a2f6b);
+}
+html[data-theme="glass-scenes"] body:not(.has-wallpaper):not(.album-tint-on):not(.e-ink) .page:nth-child(5n+2) {
+  background-color: #052531;
+  /* lagoon */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 60Q180 120 380 60T900 90V300H0z' fill='%230c5f66'/%3E%3Cpath d='M0 170Q220 90 460 160T900 140V300H0z' fill='%23084650'/%3E%3Cpath d='M0 235Q260 180 520 230T900 205V300H0z' fill='%23042731'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 17% 25%, #1b6e5c 0, #1b6e5c 14vh, transparent 14.3vh),
+    linear-gradient(180deg, #073241, #0a5560);
+}
+html[data-theme="glass-scenes"] body:not(.has-wallpaper):not(.album-tint-on):not(.e-ink) .page:nth-child(5n+3) {
+  background-color: #2a0f2a;
+  /* ember */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 110Q200 30 420 95T900 40V300H0z' fill='%23812a45'/%3E%3Cpath d='M0 180Q240 110 470 175T900 130V300H0z' fill='%23591c40'/%3E%3Cpath d='M0 245Q260 190 520 235T900 215V300H0z' fill='%231f0a20'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 33%, #a24a24 0, #a24a24 17vh, transparent 17.3vh),
+    linear-gradient(180deg, #2f1030, #64233f);
+}
+html[data-theme="glass-scenes"] body:not(.has-wallpaper):not(.album-tint-on):not(.e-ink) .page:nth-child(5n+4) {
+  background-color: #060a30;
+  /* night */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 90Q190 150 400 85T900 110V300H0z' fill='%23243a94'/%3E%3Cpath d='M0 175Q230 115 470 180T900 150V300H0z' fill='%23182566'/%3E%3Cpath d='M0 240Q250 195 510 240T900 215V300H0z' fill='%23070c30'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 72% 28%, #5468b4 0, #5468b4 12vh, transparent 12.3vh),
+    linear-gradient(180deg, #080d3a, #1b2a80);
+}
+html[data-theme="glass-scenes"] body:not(.has-wallpaper):not(.album-tint-on):not(.e-ink) .page:nth-child(5n+5) {
+  background-color: #0b2420;
+  /* forest */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cpath d='M0 120Q210 40 430 105T900 50V300H0z' fill='%232d6438'/%3E%3Cpath d='M0 185Q240 120 480 180T900 145V300H0z' fill='%231a4a35'/%3E%3Cpath d='M0 245Q250 195 520 240T900 215V300H0z' fill='%23081d18'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 60% 22%, #4d7436 0, #4d7436 13vh, transparent 13.3vh),
+    linear-gradient(180deg, #103a34, #1d5a43);
+}
+
+/* ---------- glass: a dark, clear pane with a lit rim ---------- */
+html[data-theme="glass-scenes"] .w.card,
+html[data-theme="glass-scenes"] .q-card,
+html[data-theme="glass-scenes"] .proc { border: 1px solid var(--line); border-radius: 20px; background-clip: padding-box; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+html[data-theme="glass-scenes"] .w.card { border-radius: clamp(16px, 14cqmin, var(--gs-r)); }
+html[data-theme="glass-scenes"] .q-card { border-radius: var(--gs-r); background: var(--card); }
+html[data-theme="glass-scenes"] .w-shortcuts.card,
+html[data-theme="glass-scenes"] .w-quotas.card,
+html[data-theme="glass-scenes"] .w-processes.card { border: 0; border-radius: 0; box-shadow: none; }
+
+/* ---------- type ---------- */
+html[data-theme="glass-scenes"] .w-title,
+html[data-theme="glass-scenes"] .s-label,
+html[data-theme="glass-scenes"] .t-label,
+html[data-theme="glass-scenes"] .g-label,
+html[data-theme="glass-scenes"] .m-app,
+html[data-theme="glass-scenes"] .wc-n,
+html[data-theme="glass-scenes"] .dc-kind,
+html[data-theme="glass-scenes"] .gh-sec,
+html[data-theme="glass-scenes"] .ag-day { letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--muted); }
+html[data-theme="glass-scenes"] .w-title,
+html[data-theme="glass-scenes"] .s-label,
+html[data-theme="glass-scenes"] .t-label { font-size: 13px; }
+html[data-theme="glass-scenes"] .w-clock .clock { font-weight: 600; letter-spacing: -.045em; }
+html[data-theme="glass-scenes"] .w-clock .date { color: #fff; font-weight: 500; }
+/* without a pane behind it, the small text of a clock is brighter */
+html[data-theme="glass-scenes"] .w-clock.bare,
+html[data-theme="glass-scenes"] .w-wordclock.bare { --muted: rgba(255, 255, 255, .94); --dim: rgba(255, 255, 255, .94); }
+html[data-theme="glass-scenes"] .wc-main .hr { color: #ffe08a; }
+html[data-theme="glass-scenes"] .wc-t,
+html[data-theme="glass-scenes"] .wx-temp { font-weight: 500; }
+html[data-theme="glass-scenes"] .w-stat .t-val,
+html[data-theme="glass-scenes"] .w-stat .t-sub { text-shadow: none; }
+
+/* ---------- rings ---------- */
+html[data-theme="glass-scenes"] .g-dial .bg,
+html[data-theme="glass-scenes"] .q-dial .bg { stroke: rgba(255, 255, 255, .22); stroke-width: 8; }
+html[data-theme="glass-scenes"] .g-dial .fg,
+html[data-theme="glass-scenes"] .q-dial .fg { stroke-width: 8; filter: none; }
+html[data-theme="glass-scenes"] .w-pomodoro { --q: #ffe08a; }
+html[data-theme="glass-scenes"] .w-pomodoro.brk { --q: #86f0ae; }
+html[data-theme="glass-scenes"] .w-pomodoro.long { --q: #a9e5ff; }
+
+/* ---------- keys: a round glass button with its name below; white while on ----------
+   Every key is its own size container. A picture and the largest icon size fill the key as they do in every theme. */
+html[data-theme="glass-scenes"] .key:not(.k-cover):not(#_) { background: none; }
+html[data-theme="glass-scenes"] .key { border: 0; border-radius: 18px; }
+html[data-theme="glass-scenes"] .key:not(.toggle):not(.k-cover)::before { display: none; }
+html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover) { container-type: size; flex-flow: row wrap; align-content: center; gap: 6px; }
+html[data-theme="glass-scenes"] .key:active { transform: scale(.95); filter: none; }
+html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover):not(.k-noicon) .k-icon {
+  display: flex; align-items: center; justify-content: center; width: 2.3em; height: 2.3em; border-radius: 50%;
+  font-size: 22px; font-size: clamp(15px, min(28cqh, 24cqw), 38px); color: #fff;
+  background: rgba(8, 10, 26, .42); background-clip: padding-box; border: 1px solid rgba(255, 255, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+html[data-theme="glass-scenes"] .key .k-icon .ico { margin: 0; }
+html[data-theme="glass-scenes"] .key:not(.k-isz-max) .k-icon.k-icon-img img { width: 1.15em; height: 1.15em; }
+html[data-theme="glass-scenes"] .key .k-label { font-size: 13px; font-weight: 600; color: #fff; }
+html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover) .k-label { flex: 0 0 100%; max-width: 100%; text-align: center; }
+html[data-theme="glass-scenes"] .key.k-noicon:not(.k-cover):not(#_) { background: rgba(8, 10, 26, .42); border: 1px solid rgba(255, 255, 255, .26); }
+/* a low key: a smaller button with the name beside it; on a key too small for both, the name is only read out */
+@container (max-height: 72px) {
+  html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover):not(.k-noicon) .k-icon { width: 28px; height: 28px; font-size: 15px; flex: none; }
+}
+@container (max-height: 72px) and (min-width: 84px) {
+  html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover):not(.k-noicon) .k-label { flex: 0 1 auto; max-width: calc(100% - 38px); font-size: 12px; text-align: start; }
+}
+@container (max-height: 72px) and (max-width: 83px) {
+  html[data-theme="glass-scenes"] .key:not(.k-isz-max):not(.k-cover):not(.k-noicon) .k-label { position: absolute; width: 1px; height: 1px; clip: rect(0 0 0 0); }
+}
+html[data-theme="glass-scenes"] .key.toggle:not(.k-cover)::before { display: none; }
+html[data-theme="glass-scenes"] .key.toggle.on { filter: none; }
+html[data-theme="glass-scenes"] .key.toggle.on:not(.k-isz-max):not(.k-cover):not(.k-noicon) .k-icon { background: #fff; border-color: #fff; color: #b3204a; }
+html[data-theme="glass-scenes"] .key.toggle.on.k-noicon:not(.k-cover):not(#_) { background: #fff; }
+html[data-theme="glass-scenes"] .key.toggle.on.k-noicon:not(.k-cover) .k-label { color: #1a1742; }
+
+/* ---------- now playing and sliders ---------- */
+html[data-theme="glass-scenes"] .w-media .ic.play { background: #fff; color: #1a1742; }
+html[data-theme="glass-scenes"] .w-media .m-controls > .ic:not(.play) { background: rgba(255, 255, 255, .16); }
+html[data-theme="glass-scenes"] body:not(.thick-sliders) .bar::before { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .3); }
+html[data-theme="glass-scenes"] body:not(.thick-sliders) .fill { height: 6px; border-radius: 3px; background: #fff; }
+html[data-theme="glass-scenes"] body:not(.thick-sliders) .fill::after { top: -3px; width: 12px; height: 12px; background: #fff; }
+html[data-theme="glass-scenes"] .pb { background: rgba(255, 255, 255, .18); }
+html[data-theme="glass-scenes"] .pb.main { background: #fff; color: #1a1742; }
+
+/* ---------- bars and rows ---------- */
+html[data-theme="glass-scenes"] .track,
+html[data-theme="glass-scenes"] .p-bar { background: rgba(255, 255, 255, .26); }
+html[data-theme="glass-scenes"] .p-bar { height: 5px; border-radius: 3px; }
+html[data-theme="glass-scenes"] .p-bar i { background: #fff; }
+html[data-theme="glass-scenes"] .seg { border-radius: 999px; background: rgba(8, 10, 26, .42); }
+html[data-theme="glass-scenes"] .seg button { border-radius: 999px; }
+html[data-theme="glass-scenes"] .seg button.on { background: #fff; color: #1a1742; }
+html[data-theme="glass-scenes"] .sess { border-radius: 14px; background: rgba(255, 255, 255, .09); }
+html[data-theme="glass-scenes"] .sess .st { box-shadow: none; }
+html[data-theme="glass-scenes"] .sess.waiting { background: #fff; border-color: transparent; }
+html[data-theme="glass-scenes"] .sess.waiting,
+html[data-theme="glass-scenes"] .sess.waiting *:not(#_) { color: #1a1742; }
+html[data-theme="glass-scenes"] .sess.waiting .st:not(#_) { background: #d0342c; box-shadow: none; }
+html[data-theme="glass-scenes"] .cal-d.today { border-radius: 50%; background: #fff; color: #1a1742; }
+html[data-theme="glass-scenes"] .cl-i { border-radius: 14px; background: rgba(255, 255, 255, .1); border-color: transparent; }
+html[data-theme="glass-scenes"] .cl-i.done .cl-box { background: #fff; border-color: #fff; color: #1a1742; }
+
+/* ---------- analog clock ---------- */
+html[data-theme="glass-scenes"] .analog .face { fill: rgba(8, 10, 26, .42); stroke: rgba(255, 255, 255, .3); }
+html[data-theme="glass-scenes"] .analog .tk { stroke: rgba(255, 255, 255, .45); }
+html[data-theme="glass-scenes"] .analog .tk.b { stroke: #fff; }
+html[data-theme="glass-scenes"] .analog text { fill: #fff; }
+html[data-theme="glass-scenes"] .analog .sh { stroke: #ffe08a; }
+html[data-theme="glass-scenes"] .analog .hub { fill: #ffe08a; }
+
+/* the phone asks for less transparency: solid panes */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="glass-scenes"],
+  html[data-theme="glass-scenes"] body { --card-alpha: 1; }
+}

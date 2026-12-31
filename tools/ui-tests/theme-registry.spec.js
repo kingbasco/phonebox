@@ -11,6 +11,8 @@ const THEMES = [
   ['slate', 'slate', '', 'rgb(122, 162, 196)'], ['paper', 'white', 'paper', 'rgb(15, 118, 110)'],
   ['no-such-theme', 'default', '', TEAL],
 ];
+// those after Tiles in the list (its accent is worked out, theme-tiles.spec.js)
+const AFTER_TILES = [['glass-scenes', 'glass-scenes', '', 'rgb(255, 224, 138)']];
 
 async function open(page, display) {
   await page.goto('/panel/style.css');
@@ -22,7 +24,7 @@ async function open(page, display) {
     .concat([document.documentElement.style.getPropertyValue('--accent')]));
 }
 
-for (const [id, worn, palette, accent] of THEMES) {
+for (const [id, worn, palette, accent] of [...THEMES, ...AFTER_TILES]) {
   test(`${id}: its rules, its colours and its own accent`, async ({ page }) => {
     expect(await open(page, { theme: id, accent: '#2dd4bf' })).toEqual([[worn, palette], [worn, palette], accent]);
   });
@@ -36,7 +38,7 @@ test('Settings offers every theme by name, and shows the one in use', async ({ p
   await page.goto('/settings/#general');
   const select = page.locator('[data-bind="display.theme"]');
   await expect(select.locator('option')).toHaveText(['Default', 'Follow system', 'AMOLED black', 'Midnight blue', 'Warm', 'Graphite',
-    'White', 'Instrument', 'Terminal', 'Neumorphism', 'Depth', 'Liquid Glass', 'Umber', 'Slate', 'Paper', 'Tiles']);
-  expect(await select.locator('option').evaluateAll((all) => all.map((o) => o.value))).toEqual(['default', 'system', ...THEMES.slice(1, -1).map((t) => t[0]), 'tiles']);
+    'White', 'Instrument', 'Terminal', 'Neumorphism', 'Depth', 'Liquid Glass', 'Umber', 'Slate', 'Paper', 'Tiles', 'Glass Scenes']);
+  expect(await select.locator('option').evaluateAll((all) => all.map((o) => o.value))).toEqual(['default', 'system', ...THEMES.slice(1, -1).map((t) => t[0]), 'tiles', ...AFTER_TILES.map((t) => t[0])]);
   await expect(select).toHaveValue('default');
 });

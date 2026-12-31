@@ -214,6 +214,10 @@ the phone is set, or light while the sun is up at the weather location, which th
 Shortcut keys are flat tiles as well: the icon wears the key's own colour, a key that is on is filled with the accent, and a
 key with a long press fills up while you hold it.
 
+**Glass Scenes** puts clear cards and round keys over a drawn landscape. There are five, and neighbouring pages never share
+one. Nothing is blurred and nothing animates. The scenes stay dark enough to keep white text at 4.5:1 or more, also without
+a card behind it. A wallpaper, the **Vivid** and **Immersive** album-art tint and **E-ink screen** take their place.
+
 **Settings › Display › Font** sets the panel's typeface: **System** (the default), **Rounded**, **Serif** or **Mono**.
 Each is a list of fonts the phone already has, so nothing is downloaded; where a listed font is missing, the next one
 is used. The order is: a widget whose Appearance font is set uses that font; a widget set to **Custom font** uses the
